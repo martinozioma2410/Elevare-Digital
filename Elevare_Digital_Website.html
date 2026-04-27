@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Elevare Digital — Elevating brands. Driving results.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--t:#1a7f8e;--tl:#5bb3c0;--tp:#e8f5f7;--n:#0d1b2a;--nm:#152536;--nl:#1e3347;--o:#e8622a;--ol:#f0845a;--mu:#8ab4c2;--cr:#f4f7f9;--wh:#ffffff;--tx:#1a2533}
+html,body{width:100%;font-family:'DM Sans',sans-serif;background:var(--wh);color:var(--tx);font-size:15px;line-height:1.6}
+h1{font-size:3rem;font-weight:900;letter-spacing:-1.5px;line-height:1.05}
+h2{font-size:2rem;font-weight:800;letter-spacing:-.8px;line-height:1.15}
+h3{font-size:1.15rem;font-weight:700;letter-spacing:-.2px}
+p{color:#444;line-height:1.75}
+a{text-decoration:none;color:inherit}
+nav{position:sticky;top:0;z-index:100;background:var(--n);height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;border-bottom:1px solid rgba(255,255,255,.06)}
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.nav-logo-text{font-size:18px;font-weight:900;letter-spacing:-.3px;line-height:1}
+.nav-logo-sub{font-size:7px;letter-spacing:4px;color:var(--mu);text-transform:uppercase;margin-top:2px}
+.nav-links{display:flex;gap:6px}
+.nav-link{font-size:13px;color:rgba(255,255,255,.6);padding:6px 12px;border-radius:6px;cursor:pointer;transition:all .2s;font-weight:400}
+.nav-link:hover,.nav-link.active{color:#fff;background:rgba(255,255,255,.07)}
+.nav-cta{background:var(--o);color:#fff;padding:8px 18px;border-radius:7px;font-size:13px;font-weight:700;cursor:pointer;transition:background .2s}
+.nav-cta:hover{background:var(--ol)}
+.page{display:none}.page.active{display:block}
+.hero{background:var(--n);padding:90px 40px 80px;position:relative;overflow:hidden}
+.hero-inner{max-width:700px}
+.eyebrow{font-size:11px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--t);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';width:28px;height:2px;background:var(--o);border-radius:1px;flex-shrink:0}
+.hero h1{color:#fff;margin-bottom:16px}
+.hero h1 em{color:var(--o);font-style:normal}
+.hero p{color:var(--mu);font-size:1rem;max-width:500px;margin-bottom:36px}
+.hero-btns{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn-p{background:var(--o);color:#fff;padding:13px 26px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s;display:inline-block}
+.btn-p:hover{background:var(--ol)}
+.btn-s{color:var(--tl);font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px;padding:13px 0}
+.btn-s::after{content:'→';font-size:16px;transition:transform .2s}
+.btn-s:hover::after{transform:translateX(4px)}
+.hero-stats{display:flex;gap:48px;margin-top:64px;padding-top:40px;border-top:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+.stat-num{font-size:2.2rem;font-weight:900;color:#fff;letter-spacing:-1px;line-height:1}
+.stat-num em{color:var(--o);font-style:normal}
+.stat-lbl{font-size:11px;color:var(--mu);letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+.hero-bg-badge{position:absolute;right:-40px;top:50%;transform:translateY(-50%);opacity:.04;pointer-events:none}
+.marquee{background:var(--t);padding:13px 0;overflow:hidden;white-space:nowrap}
+.marquee-inner{display:inline-flex;animation:scroll 20s linear infinite}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-item{font-size:12px;font-weight:500;color:#fff;letter-spacing:3px;text-transform:uppercase;padding:0 24px;opacity:.85}
+.marquee-sep{color:var(--o);padding:0 4px;opacity:.7}
+.section{padding:80px 40px}.section-alt{background:var(--cr)}
+.section-dark{background:var(--n);padding:80px 40px}
+.section-header{margin-bottom:56px}
+.section-ey{font-size:11px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--o);margin-bottom:10px}
+.section-ey.teal{color:var(--t)}
+.section-title{font-size:2rem;font-weight:800;letter-spacing:-.8px;color:var(--n);line-height:1.15}
+.section-title em{color:var(--t);font-style:normal}
+.section-title.light{color:#fff}.section-title.light em{color:var(--o)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc-card{background:var(--wh);border-radius:12px;padding:28px;border:.5px solid #dde8ec;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.svc-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.08)}
+.svc-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%}
+.svc-card:nth-child(1)::before,.svc-card:nth-child(5)::before{background:var(--t)}
+.svc-card:nth-child(2)::before,.svc-card:nth-child(4)::before{background:var(--o)}
+.svc-card:nth-child(3)::before,.svc-card:nth-child(6)::before{background:var(--tl)}
+.svc-icon{width:42px;height:42px;border-radius:9px;background:var(--tp);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.svc-icon.org{background:#fff3ef}
+.svc-title{font-size:15px;font-weight:700;color:var(--n);margin-bottom:8px}
+.svc-desc{font-size:12px;color:#666;line-height:1.7;margin-bottom:14px}
+.svc-link{font-size:12px;color:var(--t);font-weight:500;display:flex;align-items:center;gap:4px;cursor:pointer}
+.svc-link::after{content:'→';transition:transform .2s}.svc-link:hover::after{transform:translateX(3px)}
+.cases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.case-card{background:var(--wh);border-radius:12px;overflow:hidden;border:.5px solid #dde8ec;cursor:pointer;transition:transform .2s}
+.case-card:hover{transform:translateY(-3px)}
+.case-thumb{height:130px;display:flex;align-items:center;justify-content:center;position:relative}
+.case-tag{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.15);color:#fff;font-size:10px;font-weight:500;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border-radius:100px}
+.case-body{padding:20px}
+.case-title{font-size:14px;font-weight:700;color:var(--n);margin-bottom:6px}
+.case-desc{font-size:12px;color:#666;line-height:1.6;margin-bottom:14px}
+.case-metric{display:flex;gap:16px}
+.case-m{font-size:11px;color:var(--t);font-weight:600}
+.case-m span{display:block;font-size:18px;font-weight:900;color:var(--n);letter-spacing:-.5px}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.why-points{display:flex;flex-direction:column;gap:20px;margin-top:28px}
+.why-pt{display:flex;gap:14px;align-items:flex-start}
+.why-dot{width:8px;height:8px;border-radius:50%;background:var(--o);flex-shrink:0;margin-top:7px}
+.why-txt{font-size:13px;color:rgba(255,255,255,.75);line-height:1.7}
+.why-txt strong{color:#fff;font-weight:600}
+.metrics-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.metric-card{background:var(--nl);border-radius:10px;padding:24px;border:.5px solid rgba(26,127,142,.2)}
+.metric-num{font-size:2rem;font-weight:900;color:#fff;letter-spacing:-1px;line-height:1}
+.metric-num em{color:var(--o);font-style:normal}
+.metric-lbl{font-size:11px;color:var(--mu);letter-spacing:1px;text-transform:uppercase;margin-top:6px;line-height:1.5}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;position:relative}
+.steps::before{content:'';position:absolute;top:27px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,var(--t),var(--o));opacity:.25}
+.step{padding:0 12px;text-align:center}
+.step-num{width:54px;height:54px;border-radius:50%;background:var(--n);border:2px solid var(--t);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:18px;font-weight:900;color:#fff;position:relative;z-index:1}
+.step:last-child .step-num{border-color:var(--o)}
+.step-ttl{font-size:14px;font-weight:700;color:var(--n);margin-bottom:8px}
+.step-desc{font-size:12px;color:#666;line-height:1.6}
+.test-band{background:var(--t);padding:60px 40px;text-align:center}
+.test-q{font-size:1.3rem;font-weight:700;color:#fff;line-height:1.5;max-width:580px;margin:0 auto 24px;letter-spacing:-.2px}
+.test-q::before{content:'\201C';font-size:56px;color:rgba(255,255,255,.2);line-height:.4;display:block;margin-bottom:14px}
+.test-auth{font-size:13px;color:rgba(255,255,255,.7);letter-spacing:.5px}
+.test-auth strong{color:#fff;display:block;margin-bottom:3px;font-weight:600}
+.cta-band{background:var(--n);padding:64px 40px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.cta-title{font-size:1.8rem;font-weight:800;color:#fff;letter-spacing:-.5px;line-height:1.2}
+.cta-title em{color:var(--o);font-style:normal}
+.cta-sub{font-size:14px;color:var(--mu);margin-top:8px}
+.cta-btns{display:flex;gap:12px;flex-shrink:0}
+.btn-outline{border:1px solid rgba(91,179,192,.3);color:var(--tl);padding:12px 22px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s}
+.btn-outline:hover{border-color:var(--tl);background:rgba(91,179,192,.08)}
+footer{background:#080e16;padding:48px 40px 24px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:.5px solid rgba(255,255,255,.07)}
+.footer-desc{font-size:12px;color:var(--mu);line-height:1.8;margin-top:12px;max-width:210px}
+.footer-col-ttl{font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:14px}
+.footer-link{font-size:12px;color:rgba(255,255,255,.45);display:block;margin-bottom:9px;cursor:pointer;transition:color .2s}
+.footer-link:hover{color:var(--tl)}
+.footer-btm{display:flex;justify-content:space-between;align-items:center;padding-top:20px;flex-wrap:wrap;gap:8px}
+.footer-copy{font-size:11px;color:rgba(255,255,255,.25)}
+.footer-tag{font-size:11px;color:var(--o);font-style:italic}
+.about-hero{background:var(--n);padding:80px 40px 70px}
+.about-hero h1{color:#fff;margin-bottom:16px;max-width:600px}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.team-card{background:var(--wh);border-radius:12px;overflow:hidden;border:.5px solid #dde8ec;text-align:center;padding-bottom:20px}
+.team-avatar{height:100px;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:900;color:#fff}
+.team-name{font-size:14px;font-weight:700;color:var(--n);margin:14px 0 4px;padding:0 12px}
+.team-role{font-size:12px;color:var(--t);padding:0 12px}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.val-card{background:var(--wh);border-radius:12px;padding:28px;border:.5px solid #dde8ec}
+.val-num{font-size:2rem;font-weight:900;letter-spacing:-1px;line-height:1;margin-bottom:12px}
+.val-title{font-size:15px;font-weight:700;color:var(--n);margin-bottom:8px}
+.val-desc{font-size:12px;color:#666;line-height:1.7}
+.about-split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.big-stat{text-align:center;padding:32px;background:var(--nl);border-radius:12px;border:.5px solid rgba(26,127,142,.2)}
+.big-stat-num{font-size:3.5rem;font-weight:900;color:#fff;letter-spacing:-2px;line-height:1}
+.big-stat-num em{color:var(--o);font-style:normal}
+.big-stat-lbl{font-size:12px;color:var(--mu);letter-spacing:2px;text-transform:uppercase;margin-top:8px}
+.services-hero,.contact-hero{background:var(--n);padding:80px 40px 70px}
+.services-hero h1,.contact-hero h1{color:#fff;margin-bottom:16px}
+.svc-full-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.svc-full-card{background:var(--wh);border-radius:12px;padding:32px;border:.5px solid #dde8ec;display:flex;gap:22px}
+.svc-full-icon{width:52px;height:52px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.svc-full-title{font-size:16px;font-weight:700;color:var(--n);margin-bottom:8px}
+.svc-full-desc{font-size:13px;color:#555;line-height:1.7;margin-bottom:14px}
+.svc-full-tags{display:flex;gap:6px;flex-wrap:wrap}
+.svc-tag{font-size:11px;color:var(--t);background:var(--tp);padding:4px 10px;border-radius:100px;font-weight:500}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.price-card{background:var(--wh);border-radius:12px;padding:28px;border:.5px solid #dde8ec;position:relative}
+.price-card.featured{border:2px solid var(--t)}
+.price-badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--t);color:#fff;font-size:11px;font-weight:600;padding:4px 14px;border-radius:100px;white-space:nowrap;letter-spacing:.5px}
+.price-name{font-size:14px;font-weight:700;color:var(--n);margin-bottom:4px}
+.price-amount{font-size:2rem;font-weight:900;color:var(--n);letter-spacing:-1px;margin:12px 0 4px}
+.price-amount em{font-size:14px;font-weight:400;color:#888;font-style:normal}
+.price-desc{font-size:12px;color:#666;margin-bottom:18px}
+.price-features{list-style:none;margin-bottom:24px}
+.price-features li{font-size:12px;color:#555;padding:5px 0;border-bottom:.5px solid #f0f0f0;display:flex;align-items:center;gap:8px}
+.price-features li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--t);flex-shrink:0}
+.price-btn{width:100%;padding:11px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;text-align:center;background:var(--n);color:#fff;transition:background .2s;border:none;font-family:'DM Sans',sans-serif}
+.price-btn:hover{background:var(--nm)}
+.price-card.featured .price-btn{background:var(--t)}
+.price-card.featured .price-btn:hover{background:var(--tl)}
+.contact-split{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+.contact-form{background:var(--wh);border-radius:14px;padding:36px;border:.5px solid #dde8ec}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-group{margin-bottom:14px}
+label{font-size:12px;font-weight:600;color:var(--n);letter-spacing:.3px;display:block;margin-bottom:6px;text-transform:uppercase}
+input,textarea,select{width:100%;padding:11px 14px;border-radius:8px;border:1px solid #dde8ec;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--n);background:var(--cr);outline:none;transition:border .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--t)}
+textarea{resize:vertical;min-height:110px}
+.submit-btn{width:100%;padding:14px;background:var(--o);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .2s;margin-top:6px}
+.submit-btn:hover{background:var(--ol)}
+.contact-info{display:flex;flex-direction:column;gap:24px}
+.info-card{background:var(--wh);border-radius:12px;padding:24px;border:.5px solid #dde8ec}
+.info-card-title{font-size:13px;font-weight:700;color:var(--n);margin-bottom:4px}
+.info-card-val{font-size:13px;color:var(--t)}
+.social-links{display:flex;gap:10px;margin-top:6px}
+.social-btn{width:36px;height:36px;border-radius:8px;background:var(--tp);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s}
+.social-btn:hover{background:var(--t)}
+.map-placeholder{background:var(--n);border-radius:12px;height:160px;display:flex;align-items:center;justify-content:center}
+.map-placeholder p{font-size:12px;color:var(--mu);margin-top:8px;text-align:center}
+.faq-list{display:flex;flex-direction:column;gap:12px}
+.faq-item{background:var(--wh);border-radius:10px;padding:20px 24px;border:.5px solid #dde8ec;cursor:pointer}
+.faq-q{font-size:14px;font-weight:600;color:var(--n);display:flex;justify-content:space-between;align-items:center}
+.faq-q::after{content:'+';font-size:18px;color:var(--t);font-weight:300}
+.faq-a{font-size:13px;color:#555;line-height:1.7;margin-top:10px;display:none}
+.faq-item.open .faq-q::after{content:'−'}
+.faq-item.open .faq-a{display:block}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" fill="none" stroke="#1a7f8e" stroke-width="1.1"/><circle cx="16" cy="16" r="12" fill="#1a7f8e" fill-opacity="0.13"/><rect x="10" y="9" width="2.8" height="14" fill="#1a7f8e"/><rect x="10" y="9" width="12" height="2.8" fill="#1a7f8e"/><rect x="10" y="14.6" width="8" height="2.8" fill="#e8622a"/><rect x="10" y="20.2" width="12" height="2.8" fill="#1a7f8e"/></svg>
+    <div>
+      <div class="nav-logo-text"><span style="color:#1a7f8e">ELEV</span><span style="color:#e8622a">ARE</span></div>
+      <div class="nav-logo-sub">Digital</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <div class="nav-link active" id="nav-home" onclick="showPage('home')">Home</div>
+    <div class="nav-link" id="nav-about" onclick="showPage('about')">About</div>
+    <div class="nav-link" id="nav-services" onclick="showPage('services')">Services</div>
+    <div class="nav-link" id="nav-contact" onclick="showPage('contact')">Contact</div>
+  </div>
+  <div class="nav-cta" onclick="showPage('contact')">Get Free Audit</div>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Digital Marketing Agency · Lagos, Nigeria</div>
+      <h1>We don't just run campaigns.<br>We <em>elevate</em> your brand.</h1>
+      <p>Data-driven strategies, bold creative, and relentless optimisation — built to grow your brand across every digital touchpoint.</p>
+      <div class="hero-btns">
+        <div class="btn-p" onclick="showPage('services')">Explore Our Services</div>
+        <div class="btn-s" onclick="showPage('about')">Our Story</div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">340<em>%</em></div><div class="stat-lbl">Avg. revenue growth</div></div>
+      <div><div class="stat-num">120<em>+</em></div><div class="stat-lbl">Brands elevated</div></div>
+      <div><div class="stat-num">8<em>×</em></div><div class="stat-lbl">Avg. ROAS delivered</div></div>
+      <div><div class="stat-num">98<em>%</em></div><div class="stat-lbl">Client retention</div></div>
+    </div>
+    <div class="hero-bg-badge">
+      <svg width="340" height="340" viewBox="0 0 340 340" fill="none"><circle cx="170" cy="170" r="165" fill="none" stroke="#1a7f8e" stroke-width="8"/><rect x="118" y="86" width="30" height="168" fill="#1a7f8e"/><rect x="118" y="86" width="128" height="30" fill="#1a7f8e"/><rect x="118" y="155" width="90" height="30" fill="#e8622a"/><rect x="118" y="224" width="128" height="30" fill="#1a7f8e"/></svg>
+    </div>
+  </section>
+  <div class="marquee"><div class="marquee-inner"><span class="marquee-item">SEO & Content</span><span class="marquee-sep">✦</span><span class="marquee-item">Paid Advertising</span><span class="marquee-sep">✦</span><span class="marquee-item">Social Media</span><span class="marquee-sep">✦</span><span class="marquee-item">Email Marketing</span><span class="marquee-sep">✦</span><span class="marquee-item">Brand Strategy</span><span class="marquee-sep">✦</span><span class="marquee-item">Analytics</span><span class="marquee-sep">✦</span><span class="marquee-item">LinkedIn Marketing</span><span class="marquee-sep">✦</span><span class="marquee-item">SEO & Content</span><span class="marquee-sep">✦</span><span class="marquee-item">Paid Advertising</span><span class="marquee-sep">✦</span><span class="marquee-item">Social Media</span><span class="marquee-sep">✦</span><span class="marquee-item">Email Marketing</span><span class="marquee-sep">✦</span><span class="marquee-item">Brand Strategy</span><span class="marquee-sep">✦</span><span class="marquee-item">Analytics</span><span class="marquee-sep">✦</span><span class="marquee-item">LinkedIn Marketing</span><span class="marquee-sep">✦</span></div></div>
+  <section class="section section-alt">
+    <div class="section-header"><div class="section-ey">What We Do</div><h2 class="section-title">Marketing services that <em>actually move the needle</em></h2></div>
+    <div class="services-grid">
+      <div class="svc-card"><div class="svc-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 18L8 12L12 15L19 6" stroke="#1a7f8e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="2" fill="#e8622a"/></svg></div><div class="svc-title">Paid Advertising</div><div class="svc-desc">Google Ads, Meta, and LinkedIn campaigns engineered for maximum ROAS. Every naira tracked and optimised.</div><div class="svc-link" onclick="showPage('services')">Learn more</div></div>
+      <div class="svc-card"><div class="svc-icon org"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="8" stroke="#e8622a" stroke-width="1.2" fill="none"/><path d="M11 3Q15 7 15 11Q15 15 11 19" stroke="#e8622a" stroke-width="1" fill="none"/><path d="M11 3Q7 7 7 11Q7 15 11 19" stroke="#e8622a" stroke-width="1" fill="none"/><line x1="3" y1="11" x2="19" y2="11" stroke="#e8622a" stroke-width="1"/></svg></div><div class="svc-title">SEO & Content Strategy</div><div class="svc-desc">Dominate search rankings with content that educates, converts, and builds long-term organic authority.</div><div class="svc-link" style="color:var(--o)" onclick="showPage('services')">Learn more</div></div>
+      <div class="svc-card"><div class="svc-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="5" width="18" height="13" rx="2" stroke="#1a7f8e" stroke-width="1.2" fill="none"/><line x1="2" y1="9" x2="20" y2="9" stroke="#1a7f8e" stroke-width="1"/><circle cx="7" cy="7" r="1" fill="#e8622a"/></svg></div><div class="svc-title">Email Marketing</div><div class="svc-desc">Automated sequences that nurture leads into loyal customers — built for opens, clicks, and conversions.</div><div class="svc-link" onclick="showPage('services')">Learn more</div></div>
+      <div class="svc-card"><div class="svc-icon org"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="#e8622a" stroke-width="1.2" fill="none"/><rect x="12" y="3" width="7" height="7" rx="1.5" stroke="#e8622a" stroke-width="1.2" fill="none"/><rect x="3" y="12" width="7" height="7" rx="1.5" stroke="#e8622a" stroke-width="1.2" fill="none"/><rect x="12" y="12" width="7" height="7" rx="1.5" stroke="#e8622a" stroke-width="1.2" fill="none"/></svg></div><div class="svc-title">Social Media Management</div><div class="svc-desc">Consistent, on-brand content across Instagram, LinkedIn, X, and TikTok — growing engaged communities.</div><div class="svc-link" style="color:var(--o)" onclick="showPage('services')">Learn more</div></div>
+      <div class="svc-card"><div class="svc-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4 16L7 10L11 13L15 7L18 10" stroke="#1a7f8e" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="4" y1="18" x2="18" y2="18" stroke="#1a7f8e" stroke-width="1" stroke-opacity="0.4"/></svg></div><div class="svc-title">Analytics & Reporting</div><div class="svc-desc">Live dashboards and monthly reports that translate data into clear decisions.</div><div class="svc-link" onclick="showPage('services')">Learn more</div></div>
+      <div class="svc-card"><div class="svc-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><polygon points="11,3 14,9 20,9 15.5,13 17.5,19 11,15.5 4.5,19 6.5,13 2,9 8,9" stroke="#1a7f8e" stroke-width="1.2" fill="none"/></svg></div><div class="svc-title">Brand Strategy</div><div class="svc-desc">Positioning, identity, and messaging frameworks that make every campaign stronger.</div><div class="svc-link" onclick="showPage('services')">Learn more</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-header"><div class="section-ey teal">Case Studies</div><h2 class="section-title">Results that <em>speak for themselves</em></h2></div>
+    <div class="cases-grid">
+      <div class="case-card"><div class="case-thumb" style="background:linear-gradient(135deg,#0d2d4f,#1a7f8e)"><div class="case-tag">E-commerce</div><svg width="60" height="60" viewBox="0 0 60 60" fill="none" opacity=".3"><circle cx="30" cy="30" r="28" fill="none" stroke="#fff" stroke-width="1.5"/><rect x="20" y="18" width="5" height="24" fill="#fff"/><rect x="20" y="18" width="22" height="5" fill="#fff"/><rect x="20" y="28" width="15" height="5" fill="#e8622a"/><rect x="20" y="37" width="22" height="5" fill="#fff"/></svg></div><div class="case-body"><div class="case-title">Trendset Lagos — Fashion E-commerce</div><div class="case-desc">Full-funnel paid media strategy across Meta and Google, paired with a content-led SEO overhaul.</div><div class="case-metric"><div class="case-m"><span>280%</span>Revenue Growth</div><div class="case-m"><span>6.4×</span>ROAS</div></div></div></div>
+      <div class="case-card"><div class="case-thumb" style="background:linear-gradient(135deg,#1e3347,#e8622a)"><div class="case-tag">Hospitality</div><svg width="60" height="60" viewBox="0 0 60 60" fill="none" opacity=".3"><rect x="10" y="20" width="40" height="30" rx="3" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M10 28h40" stroke="#fff" stroke-width="1"/><rect x="22" y="34" width="6" height="8" fill="#fff"/></svg></div><div class="case-body"><div class="case-title">Nest Lagos — Restaurant & Hospitality</div><div class="case-desc">Email campaigns, LinkedIn video ads, and social media driving footfall and reservations.</div><div class="case-metric"><div class="case-m"><span>190%</span>Table Bookings</div><div class="case-m"><span>12k+</span>Email List</div></div></div></div>
+      <div class="case-card"><div class="case-thumb" style="background:linear-gradient(135deg,#0d5a66,#1e3347)"><div class="case-tag">Real Estate</div><svg width="60" height="60" viewBox="0 0 60 60" fill="none" opacity=".3"><path d="M10 35L30 15L50 35" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/><rect x="18" y="35" width="24" height="16" fill="none" stroke="#fff" stroke-width="1.2"/><rect x="26" y="40" width="8" height="11" fill="#e8622a" fill-opacity=".6"/></svg></div><div class="case-body"><div class="case-title">George Residence Hotel — Luxury Property</div><div class="case-desc">Brand repositioning, LinkedIn campaigns, and targeted email for premium clients.</div><div class="case-metric"><div class="case-m"><span>340%</span>Enquiries</div><div class="case-m"><span>89%</span>Occupancy Rate</div></div></div></div>
+    </div>
+  </section>
+  <section class="section-dark">
+    <div class="why-grid">
+      <div>
+        <div class="section-ey" style="color:var(--tl)">Why Elevare</div>
+        <h2 class="section-title light">We are wired for <em>results</em>, not vanity metrics.</h2>
+        <p style="color:var(--mu);margin:16px 0 28px;font-size:14px">Most agencies sell you impressions. We sell you outcomes — tied directly to your business goals.</p>
+        <div class="why-points">
+          <div class="why-pt"><div class="why-dot"></div><div class="why-txt"><strong>No lock-ins.</strong> We earn your business every month through results.</div></div>
+          <div class="why-pt"><div class="why-dot"></div><div class="why-txt"><strong>Dedicated team.</strong> One strategist, one creative, one analyst — all yours.</div></div>
+          <div class="why-pt"><div class="why-dot"></div><div class="why-txt"><strong>Real-time reporting.</strong> Live dashboards, not monthly PDFs.</div></div>
+          <div class="why-pt"><div class="why-dot"></div><div class="why-txt"><strong>Industry specialists.</strong> Teams built around your sector.</div></div>
+        </div>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric-card"><div class="metric-num">340<em>%</em></div><div class="metric-lbl">Avg. revenue growth in first 6 months</div></div>
+        <div class="metric-card"><div class="metric-num">8<em>×</em></div><div class="metric-lbl">Average return on ad spend</div></div>
+        <div class="metric-card"><div class="metric-num">120<em>+</em></div><div class="metric-lbl">Brands elevated since 2020</div></div>
+        <div class="metric-card"><div class="metric-num">98<em>%</em></div><div class="metric-lbl">Client retention rate year on year</div></div>
+      </div>
+    </div>
+  </section>
+  <section class="section section-alt">
+    <div class="section-header" style="text-align:center"><div class="section-ey">How We Work</div><h2 class="section-title">Our <em>4-step elevation</em> process</h2></div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-ttl">Discovery & Audit</div><div class="step-desc">Deep-dive into your brand, audience, and competitive landscape.</div></div>
+      <div class="step"><div class="step-num" style="border-color:var(--tl)">2</div><div class="step-ttl">Strategy & Roadmap</div><div class="step-desc">A custom 90-day growth roadmap built around your specific goals.</div></div>
+      <div class="step"><div class="step-num" style="border-color:var(--tl)">3</div><div class="step-ttl">Execute & Launch</div><div class="step-desc">Creative and media teams bring the strategy to life.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-ttl">Optimise & Scale</div><div class="step-desc">Continuous testing and optimisation to compound results.</div></div>
+    </div>
+  </section>
+  <div class="test-band"><div class="test-q">Elevare didn't just grow our traffic — they completely transformed how we think about digital marketing. Revenue is up 280% in four months.</div><div class="test-auth"><strong>Chioma Adeyemi</strong>CEO, Trendset Lagos</div></div>
+  <div class="cta-band"><div><div class="cta-title">Ready to <em>elevate</em> your brand?</div><div class="cta-sub">Get a free 30-minute strategy audit — no commitment required.</div></div><div class="cta-btns"><div class="btn-p" onclick="showPage('contact')">Book Free Audit</div><div class="btn-outline" onclick="showPage('services')">View Services</div></div></div>
+  <footer><div class="footer-grid"><div><div style="display:flex;align-items:center;gap:10px"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="13" fill="none" stroke="#1a7f8e" stroke-width="1"/><circle cx="14" cy="14" r="10" fill="#1a7f8e" fill-opacity="0.14"/><rect x="9" y="8" width="2.5" height="12" fill="#1a7f8e"/><rect x="9" y="8" width="10" height="2.5" fill="#1a7f8e"/><rect x="9" y="13" width="7" height="2.5" fill="#e8622a"/><rect x="9" y="17.5" width="10" height="2.5" fill="#1a7f8e"/></svg><div style="font-size:15px;font-weight:900;letter-spacing:-.3px"><span style="color:#1a7f8e">ELEV</span><span style="color:#e8622a">ARE</span></div></div><div class="footer-desc">Lagos-based digital marketing agency elevating brands through strategy, creativity, and data.</div></div><div><div class="footer-col-ttl">Services</div><span class="footer-link" onclick="showPage('services')">Paid Advertising</span><span class="footer-link" onclick="showPage('services')">SEO & Content</span><span class="footer-link" onclick="showPage('services')">Email Marketing</span><span class="footer-link" onclick="showPage('services')">Social Media</span></div><div><div class="footer-col-ttl">Company</div><span class="footer-link" onclick="showPage('about')">About Us</span><span class="footer-link">Case Studies</span><span class="footer-link" onclick="showPage('contact')">Contact</span></div><div><div class="footer-col-ttl">Contact</div><span class="footer-link">hello@elevaredigital.com</span><span class="footer-link">+234 801 234 5678</span><span class="footer-link">Victoria Island, Lagos</span></div></div><div class="footer-btm"><div class="footer-copy">© 2026 Elevare Digital. All rights reserved.</div><div class="footer-tag">Elevating brands. Driving results.</div></div></footer>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+  <section class="about-hero"><div class="eyebrow">Our Story</div><h1>We built Elevare to change how brands think about <em style="color:var(--o)">digital marketing.</em></h1><p style="color:var(--mu);margin-top:16px">Founded in Lagos in 2020, Elevare Digital was born out of a frustration with agencies that prioritise activity over outcomes.</p></section>
+  <section class="section section-alt">
+    <div class="about-split">
+      <div>
+        <div class="section-ey">Our Mission</div>
+        <h2 class="section-title">Elevating brands through <em>intelligence and execution</em></h2>
+        <p style="margin-top:16px;margin-bottom:20px">We combine data science with bold creative thinking to deliver campaigns that drive real business outcomes.</p>
+        <p>From startups to enterprises, we bring the same rigour and ambition to every engagement.</p>
+        <div style="margin-top:32px;display:flex;gap:16px;flex-wrap:wrap">
+          <div style="padding:18px 24px;background:var(--wh);border-radius:10px;border:.5px solid #dde8ec;text-align:center"><div style="font-size:1.8rem;font-weight:900;color:var(--n);letter-spacing:-1px">2020</div><div style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;margin-top:4px">Founded</div></div>
+          <div style="padding:18px 24px;background:var(--wh);border-radius:10px;border:.5px solid #dde8ec;text-align:center"><div style="font-size:1.8rem;font-weight:900;color:var(--n);letter-spacing:-1px">120<span style="color:var(--o)">+</span></div><div style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;margin-top:4px">Clients</div></div>
+          <div style="padding:18px 24px;background:var(--wh);border-radius:10px;border:.5px solid #dde8ec;text-align:center"><div style="font-size:1.8rem;font-weight:900;color:var(--n);letter-spacing:-1px">18<span style="color:var(--o)">+</span></div><div style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;margin-top:4px">Team members</div></div>
+        </div>
+      </div>
+      <div><div class="big-stat" style="margin-bottom:14px"><div class="big-stat-num">₦2.4<em>B+</em></div><div class="big-stat-lbl">Revenue generated for clients</div></div><div class="big-stat"><div class="big-stat-num">98<em>%</em></div><div class="big-stat-lbl">Client retention rate</div></div></div>
+    </div>
+  </section>
+  <section class="section"><div class="section-header"><div class="section-ey">Our Values</div><h2 class="section-title">What we <em>stand for</em></h2></div><div class="values-grid"><div class="val-card"><div class="val-num" style="color:var(--t)">01</div><div class="val-title">Results first</div><div class="val-desc">Every decision is measured against one question: does this drive growth for our clients?</div></div><div class="val-card"><div class="val-num" style="color:var(--o)">02</div><div class="val-title">Bold thinking</div><div class="val-desc">We challenge briefs, question assumptions, and push creative boundaries.</div></div><div class="val-card"><div class="val-num" style="color:var(--t)">03</div><div class="val-title">Radical transparency</div><div class="val-desc">No hidden fees, no spin. We share real numbers and use them to make smarter decisions.</div></div><div class="val-card"><div class="val-num" style="color:var(--o)">04</div><div class="val-title">Precision execution</div><div class="val-desc">We hold ourselves to the highest standards on every deliverable, every time.</div></div><div class="val-card"><div class="val-num" style="color:var(--t)">05</div><div class="val-title">True partnership</div><div class="val-desc">We grow when our clients grow. That alignment means we're invested in your success.</div></div><div class="val-card"><div class="val-num" style="color:var(--o)">06</div><div class="val-title">Continuous learning</div><div class="val-desc">Digital marketing never stops evolving. Neither do we.</div></div></div></section>
+  <section class="section section-alt"><div class="section-header"><div class="section-ey teal">The Team</div><h2 class="section-title">The people behind <em>your growth</em></h2></div><div class="team-grid"><div class="team-card"><div class="team-avatar" style="background:linear-gradient(135deg,#0d1b2a,#1a7f8e)">AO</div><div class="team-name">Adaeze Okonkwo</div><div class="team-role">Founder & CEO</div></div><div class="team-card"><div class="team-avatar" style="background:linear-gradient(135deg,#1a7f8e,#5bb3c0)">TE</div><div class="team-name">Tunde Elegbede</div><div class="team-role">Head of Strategy</div></div><div class="team-card"><div class="team-avatar" style="background:linear-gradient(135deg,#0d1b2a,#e8622a)">FC</div><div class="team-name">Funmi Cole</div><div class="team-role">Creative Director</div></div><div class="team-card"><div class="team-avatar" style="background:linear-gradient(135deg,#e8622a,#f0845a)">KA</div><div class="team-name">Kemi Adeyemi</div><div class="team-role">Head of Paid Media</div></div></div></section>
+  <div class="test-band"><div class="test-q">Working with Elevare feels like having an in-house team that actually cares about your numbers. They're the real deal.</div><div class="test-auth"><strong>Emeka Eze</strong>MD, Prism Capital Lagos</div></div>
+  <div class="cta-band"><div><div class="cta-title">Want to work with <em>the best?</em></div><div class="cta-sub">Let's talk about what we can build together.</div></div><div class="cta-btns"><div class="btn-p" onclick="showPage('contact')">Get in Touch</div><div class="btn-outline" onclick="showPage('services')">Our Services</div></div></div>
+  <footer><div class="footer-grid"><div><div style="display:flex;align-items:center;gap:10px"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="13" fill="none" stroke="#1a7f8e" stroke-width="1"/><circle cx="14" cy="14" r="10" fill="#1a7f8e" fill-opacity="0.14"/><rect x="9" y="8" width="2.5" height="12" fill="#1a7f8e"/><rect x="9" y="8" width="10" height="2.5" fill="#1a7f8e"/><rect x="9" y="13" width="7" height="2.5" fill="#e8622a"/><rect x="9" y="17.5" width="10" height="2.5" fill="#1a7f8e"/></svg><div style="font-size:15px;font-weight:900"><span style="color:#1a7f8e">ELEV</span><span style="color:#e8622a">ARE</span></div></div><div class="footer-desc">Lagos-based digital marketing agency elevating brands.</div></div><div><div class="footer-col-ttl">Services</div><span class="footer-link" onclick="showPage('services')">Paid Advertising</span><span class="footer-link" onclick="showPage('services')">SEO & Content</span><span class="footer-link" onclick="showPage('services')">Email Marketing</span></div><div><div class="footer-col-ttl">Company</div><span class="footer-link" onclick="showPage('about')">About Us</span><span class="footer-link" onclick="showPage('contact')">Contact</span></div><div><div class="footer-col-ttl">Contact</div><span class="footer-link">hello@elevaredigital.com</span><span class="footer-link">+234 801 234 5678</span></div></div><div class="footer-btm"><div class="footer-copy">© 2026 Elevare Digital.</div><div class="footer-tag">Elevating brands. Driving results.</div></div></footer>
+</div>
+
+<!-- SERVICES -->
+<div class="page" id="page-services">
+  <section class="services-hero"><div class="eyebrow">Our Services</div><h1>Everything your brand needs to <em style="color:var(--o)">dominate digitally.</em></h1><p style="color:var(--mu);margin-top:16px">From strategy to execution to optimisation — we handle every aspect of your digital presence.</p></section>
+  <section class="section section-alt">
+    <div class="section-header"><div class="section-ey">What We Offer</div><h2 class="section-title">Full-service <em>digital marketing</em></h2></div>
+    <div class="svc-full-grid">
+      <div class="svc-full-card"><div class="svc-full-icon" style="background:var(--tp)"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M4 21L9 14L14 18L22 7" stroke="#1a7f8e" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="7" r="2.5" fill="#e8622a"/></svg></div><div><div class="svc-full-title">Paid Advertising</div><div class="svc-full-desc">End-to-end campaign management across Google, Meta, LinkedIn, and TikTok. We build, launch, and optimise campaigns that deliver measurable ROI from day one.</div><div class="svc-full-tags"><span class="svc-tag">Google Ads</span><span class="svc-tag">Meta Ads</span><span class="svc-tag">LinkedIn</span><span class="svc-tag">TikTok</span></div></div></div>
+      <div class="svc-full-card"><div class="svc-full-icon" style="background:#fff3ef"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="9" stroke="#e8622a" stroke-width="1.4" fill="none"/><path d="M13 4Q18 8 18 13Q18 18 13 22" stroke="#e8622a" stroke-width="1.1" fill="none"/><path d="M13 4Q8 8 8 13Q8 18 13 22" stroke="#e8622a" stroke-width="1.1" fill="none"/><line x1="4" y1="13" x2="22" y2="13" stroke="#e8622a" stroke-width="1"/></svg></div><div><div class="svc-full-title">SEO & Content Strategy</div><div class="svc-full-desc">Technical SEO audits, keyword strategy, and content creation that builds long-term organic authority and drives qualified traffic month after month.</div><div class="svc-full-tags"><span class="svc-tag" style="background:#fff3ef;color:var(--o)">Technical SEO</span><span class="svc-tag" style="background:#fff3ef;color:var(--o)">Content</span><span class="svc-tag" style="background:#fff3ef;color:var(--o)">Link Building</span></div></div></div>
+      <div class="svc-full-card"><div class="svc-full-icon" style="background:var(--tp)"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="3" y="6" width="20" height="15" rx="2.5" stroke="#1a7f8e" stroke-width="1.4" fill="none"/><line x1="3" y1="11" x2="23" y2="11" stroke="#1a7f8e" stroke-width="1"/><circle cx="8" cy="8.5" r="1.2" fill="#e8622a"/></svg></div><div><div class="svc-full-title">Email Marketing</div><div class="svc-full-desc">Strategy, design, copywriting, and automation — we build email systems that nurture leads, re-engage customers, and generate revenue on autopilot.</div><div class="svc-full-tags"><span class="svc-tag">Automation</span><span class="svc-tag">Campaigns</span><span class="svc-tag">Copywriting</span><span class="svc-tag">Design</span></div></div></div>
+      <div class="svc-full-card"><div class="svc-full-icon" style="background:#fff3ef"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="3" y="3" width="9" height="9" rx="2" stroke="#e8622a" stroke-width="1.4" fill="none"/><rect x="14" y="3" width="9" height="9" rx="2" stroke="#e8622a" stroke-width="1.4" fill="none"/><rect x="3" y="14" width="9" height="9" rx="2" stroke="#e8622a" stroke-width="1.4" fill="none"/><rect x="14" y="14" width="9" height="9" rx="2" stroke="#e8622a" stroke-width="1.4" fill="none"/></svg></div><div><div class="svc-full-title">Social Media Management</div><div class="svc-full-desc">Content calendars, design, copywriting, scheduling, and community management across all major platforms — handled entirely by our team.</div><div class="svc-full-tags"><span class="svc-tag" style="background:#fff3ef;color:var(--o)">Instagram</span><span class="svc-tag" style="background:#fff3ef;color:var(--o)">LinkedIn</span><span class="svc-tag" style="background:#fff3ef;color:var(--o)">TikTok</span><span class="svc-tag" style="background:#fff3ef;color:var(--o)">X</span></div></div></div>
+      <div class="svc-full-card"><div class="svc-full-icon" style="background:var(--tp)"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M4 20L8 13L13 16L18 9L22 12" stroke="#1a7f8e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="4" y1="22" x2="22" y2="22" stroke="#1a7f8e" stroke-width="1" stroke-opacity="0.4"/></svg></div><div><div class="svc-full-title">Analytics & Reporting</div><div class="svc-full-desc">Custom dashboards, attribution modelling, and monthly strategy reports for total clarity on performance.</div><div class="svc-full-tags"><span class="svc-tag">GA4</span><span class="svc-tag">Dashboards</span><span class="svc-tag">Attribution</span></div></div></div>
+      <div class="svc-full-card"><div class="svc-full-icon" style="background:var(--tp)"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><polygon points="13,4 16,10 23,10 17.5,14.5 19.5,21 13,17 6.5,21 8.5,14.5 3,10 10,10" stroke="#1a7f8e" stroke-width="1.3" fill="none"/></svg></div><div><div class="svc-full-title">Brand Strategy</div><div class="svc-full-desc">Brand positioning, audience research, messaging architecture, and visual identity — the strategic foundation every great campaign is built on.</div><div class="svc-full-tags"><span class="svc-tag">Positioning</span><span class="svc-tag">Identity</span><span class="svc-tag">Messaging</span></div></div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-header" style="text-align:center"><div class="section-ey">Pricing</div><h2 class="section-title">Simple, <em>transparent pricing</em></h2></div>
+    <div class="pricing-grid">
+      <div class="price-card"><div class="price-name">Starter</div><div class="price-amount">₦250k<em>/mo</em></div><div class="price-desc">For small businesses ready to establish their digital presence.</div><ul class="price-features"><li>2 social media platforms</li><li>12 posts per month</li><li>1 email campaign/week</li><li>Monthly analytics report</li><li>Dedicated account manager</li></ul><button class="price-btn" onclick="showPage('contact')">Get Started</button></div>
+      <div class="price-card featured"><div class="price-badge">Most Popular</div><div class="price-name">Growth</div><div class="price-amount">₦500k<em>/mo</em></div><div class="price-desc">For growing businesses ready to scale with paid media.</div><ul class="price-features"><li>4 social media platforms</li><li>20 posts per month</li><li>Paid ad management (Meta + Google)</li><li>Weekly email campaigns</li><li>SEO content (2 articles/mo)</li><li>Live reporting dashboard</li><li>Weekly strategy call</li></ul><button class="price-btn" onclick="showPage('contact')">Get Started</button></div>
+      <div class="price-card"><div class="price-name">Enterprise</div><div class="price-amount">Custom</div><div class="price-desc">For established brands needing full-service digital marketing at scale.</div><ul class="price-features"><li>All platforms & channels</li><li>Full creative team assigned</li><li>All ad networks managed</li><li>Brand strategy included</li><li>Daily reporting & optimisation</li><li>Dedicated strategist on call</li></ul><button class="price-btn" onclick="showPage('contact')">Talk to Us</button></div>
+    </div>
+  </section>
+  <div class="test-band"><div class="test-q">From the first strategy session, it was clear Elevare understood our business differently. Best investment we've made.</div><div class="test-auth"><strong>Bola Okafor</strong>CEO, Greenfield Properties Lagos</div></div>
+  <div class="cta-band"><div><div class="cta-title">Not sure which plan fits <em>your needs?</em></div><div class="cta-sub">Let's have a quick call — we'll figure it out together.</div></div><div class="cta-btns"><div class="btn-p" onclick="showPage('contact')">Book Free Audit</div></div></div>
+  <footer><div class="footer-grid"><div><div style="display:flex;align-items:center;gap:10px"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="13" fill="none" stroke="#1a7f8e" stroke-width="1"/><circle cx="14" cy="14" r="10" fill="#1a7f8e" fill-opacity="0.14"/><rect x="9" y="8" width="2.5" height="12" fill="#1a7f8e"/><rect x="9" y="8" width="10" height="2.5" fill="#1a7f8e"/><rect x="9" y="13" width="7" height="2.5" fill="#e8622a"/><rect x="9" y="17.5" width="10" height="2.5" fill="#1a7f8e"/></svg><div style="font-size:15px;font-weight:900"><span style="color:#1a7f8e">ELEV</span><span style="color:#e8622a">ARE</span></div></div><div class="footer-desc">Lagos-based digital marketing agency elevating brands.</div></div><div><div class="footer-col-ttl">Services</div><span class="footer-link">Paid Advertising</span><span class="footer-link">SEO & Content</span><span class="footer-link">Email Marketing</span></div><div><div class="footer-col-ttl">Company</div><span class="footer-link" onclick="showPage('about')">About Us</span><span class="footer-link" onclick="showPage('contact')">Contact</span></div><div><div class="footer-col-ttl">Contact</div><span class="footer-link">hello@elevaredigital.com</span><span class="footer-link">+234 801 234 5678</span></div></div><div class="footer-btm"><div class="footer-copy">© 2026 Elevare Digital.</div><div class="footer-tag">Elevating brands. Driving results.</div></div></footer>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="page-contact">
+  <section class="contact-hero"><div class="eyebrow">Get In Touch</div><h1>Let's talk about <em style="color:var(--o)">elevating your brand.</em></h1><p style="color:var(--mu);margin-top:16px">Fill in the form and one of our strategists will be in touch within 24 hours.</p></section>
+  <section class="section section-alt">
+    <div class="contact-split">
+      <div class="contact-form">
+        <h3 style="margin-bottom:20px;font-size:17px;color:var(--n)">Send us a message</h3>
+        <div class="form-row"><div class="form-group"><label>First Name</label><input type="text" placeholder="Adaeze"/></div><div class="form-group"><label>Last Name</label><input type="text" placeholder="Okonkwo"/></div></div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@company.com"/></div>
+        <div class="form-group"><label>Company / Brand</label><input type="text" placeholder="Your company name"/></div>
+        <div class="form-group"><label>Service Interested In</label><select><option value="">Select a service...</option><option>Paid Advertising</option><option>SEO & Content Strategy</option><option>Email Marketing</option><option>Social Media Management</option><option>Brand Strategy</option><option>Full-Service Package</option></select></div>
+        <div class="form-group"><label>Monthly Budget</label><select><option value="">Select a range...</option><option>Under ₦250,000</option><option>₦250,000 – ₦500,000</option><option>₦500,000 – ₦1,000,000</option><option>₦1,000,000+</option></select></div>
+        <div class="form-group"><label>Tell us about your goals</label><textarea placeholder="What are you trying to achieve? What's your biggest marketing challenge right now?"></textarea></div>
+        <button class="submit-btn">Send Message →</button>
+      </div>
+      <div class="contact-info">
+        <div class="info-card"><div class="info-card-title">Email us</div><div class="info-card-val">hello@elevaredigital.com</div><div style="font-size:12px;color:#888;margin-top:4px">We respond within 24 hours</div></div>
+        <div class="info-card"><div class="info-card-title">Call us</div><div class="info-card-val">+234 801 234 5678</div><div style="font-size:12px;color:#888;margin-top:4px">Mon–Fri, 9am – 6pm WAT</div></div>
+        <div class="info-card"><div class="info-card-title">Visit us</div><div class="info-card-val">Victoria Island, Lagos, Nigeria</div></div>
+        <div class="map-placeholder"><div><svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="16" r="6" fill="none" stroke="#1a7f8e" stroke-width="1.5"/><circle cx="18" cy="16" r="2.5" fill="#e8622a"/><path d="M18 22c0 0-8 7-8 13" stroke="#1a7f8e" stroke-width="1" stroke-linecap="round" opacity=".3"/><path d="M18 22c0 0 8 7 8 13" stroke="#1a7f8e" stroke-width="1" stroke-linecap="round" opacity=".3"/></svg><p>Victoria Island, Lagos, Nigeria</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="section"><div class="section-header"><div class="section-ey teal">FAQ</div><h2 class="section-title">Frequently asked <em>questions</em></h2></div><div class="faq-list"><div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">How quickly will I see results?</div><div class="faq-a">Paid advertising campaigns typically show measurable results within 2–4 weeks. SEO and organic strategies take 3–6 months. We set clear expectations from day one.</div></div><div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Do you work with businesses outside Lagos?</div><div class="faq-a">Absolutely. While based in Lagos, we work with clients across Nigeria and Africa. All communication is done digitally.</div></div><div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Is there a minimum contract period?</div><div class="faq-a">We recommend a minimum of 3 months to see meaningful results. However, we do not lock clients into long-term contracts — we earn your business every month through results.</div></div><div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">What is included in the free audit?</div><div class="faq-a">Our free 30-minute strategy audit covers a review of your current digital presence, competitor analysis, top 3 growth opportunities, and a recommended action plan — at no cost or commitment.</div></div><div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">How do you report on campaign performance?</div><div class="faq-a">All clients receive a live reporting dashboard updated daily, plus a detailed monthly strategy report with key metrics, insights, and recommendations.</div></div></div></section>
+  <footer><div class="footer-grid"><div><div style="display:flex;align-items:center;gap:10px"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="13" fill="none" stroke="#1a7f8e" stroke-width="1"/><circle cx="14" cy="14" r="10" fill="#1a7f8e" fill-opacity="0.14"/><rect x="9" y="8" width="2.5" height="12" fill="#1a7f8e"/><rect x="9" y="8" width="10" height="2.5" fill="#1a7f8e"/><rect x="9" y="13" width="7" height="2.5" fill="#e8622a"/><rect x="9" y="17.5" width="10" height="2.5" fill="#1a7f8e"/></svg><div style="font-size:15px;font-weight:900"><span style="color:#1a7f8e">ELEV</span><span style="color:#e8622a">ARE</span></div></div><div class="footer-desc">Lagos-based digital marketing agency elevating brands.</div></div><div><div class="footer-col-ttl">Services</div><span class="footer-link" onclick="showPage('services')">Paid Advertising</span><span class="footer-link" onclick="showPage('services')">SEO & Content</span></div><div><div class="footer-col-ttl">Company</div><span class="footer-link" onclick="showPage('about')">About Us</span><span class="footer-link" onclick="showPage('contact')">Contact</span></div><div><div class="footer-col-ttl">Contact</div><span class="footer-link">hello@elevaredigital.com</span><span class="footer-link">+234 801 234 5678</span></div></div><div class="footer-btm"><div class="footer-copy">© 2026 Elevare Digital.</div><div class="footer-tag">Elevating brands. Driving results.</div></div></footer>
+</div>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.getElementById('nav-'+id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleFaq(el){el.classList.toggle('open')}
+</script>
+</body>
+</html>
